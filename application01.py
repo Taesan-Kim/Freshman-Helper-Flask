@@ -1,3 +1,20 @@
+"""----------------------------------------------------------------
+Author           : Tae-san Kim & Eui-jin Kim
+Created          : 14-10-2023
+Modified         : 24-06-2026
+Language/ver     : Python 3.11 / Flask
+
+Description      : 
+Main application entry point for the HGU Campus Compass web service.
+This module initializes the Flask web server and handles core routing 
+for the freshman helper platform. 
+
+Key Integrations & Features:
+- Personality-based academic society and club recommendation engine. (Developed by Eui-jin Kim)
+- Interactive review aggregation board for campus cafeterias and clubs. (Developed by Tae-san Kim)
+- Official university media and announcement dashboard integration. (Developed by Tae-san Kim)
+----------------------------------------------------------------"""
+
 from flask import Flask, render_template, request, redirect, url_for
 import sys
 
