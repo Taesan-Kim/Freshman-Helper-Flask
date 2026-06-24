@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <title>한동의 먹거리</title>
+        <style>
+            h1{
+                text-align: center;
+            }
+            h1,p{
+                color: white;
+            }
+        </style>
+    </head>
+    <body style="background-color: #c79bda;">
+        <hr style="border: solid 2px #8D95CB;">
+        <hr style="border: solid 2px  #B9E2D0">
+        <hr style="border: solid 2px  #DE97A0">
+            <header>
+                <h1>등록한 음식점 세부내용</h1>
+            </header>
+            <div>
+                <p>음식점 이름 - {{food}}</p>
+                <p>별점 - {{_star_*'★'}}</p>
+                <p>위치 - {{location}}</p>
+                <p>리뷰 - {{review}}</p>
+                <div>
+                    <img src = {{url_for("static", filename= photo)}} style="width:50vw;height:50vw;margin-left:25vw;">
+                </div>
+            </div>
+            <hr style="border: solid 2px #8D95CB;">
+            <hr style="border: solid 2px  #B9E2D0">
+            <hr style="border: solid 2px  #DE97A0">
+    </body>

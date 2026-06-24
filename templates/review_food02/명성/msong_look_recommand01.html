@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>한동의 먹거리</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body{
+                text-align: center;
+            }
+            @keyframes textColorAnimation {
+                0% { color : white; }
+                50% { color : #c79bda; } 
+                100% { color : white; }
+            }
+            h2 {
+                animation-name : textColorAnimation; 
+                animation-duration : 3s;
+                animation-iteration-count : infinite; 
+            }
+            h1{
+                color: white;
+            }
+            div{
+                text-align: center;
+                border:none;
+                margin-left: auto;
+                margin-right: auto;
+                display: block;
+                width: auto;
+                height: auto;
+
+            }
+            .link{
+                text-decoration: none;
+                font-family: 'Courier New', Courier, monospace;
+                color:white;
+                font-weight: bolder;
+            }
+            .link:hover{
+                color: black;
+                background-color: #ffba20;
+            }
+        </style>
+    </head>
+
+    <body style="background-color: #c79bda;">
+        <hr style="border: solid 2px #8D95CB;">
+        <hr style="border: solid 2px  #B9E2D0">
+        <hr style="border: solid 2px  #DE97A0">
+        <h1>등록한 음식 목록보기</h1>
+        {% if length != 0 %} 
+                {% for name in food_list %}
+                    <a href = {{url_for("msong_food_info", index=name[0])}} class="link">
+                        <div>
+                            <p>{{name[1]}} - {{name[3]*'★'}}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+        {% else %}
+            <br>
+            <hr style="border: solid 2px #8D95CB;">
+            <hr style="border: solid 2px  #B9E2D0">
+            <hr style="border: solid 2px  #DE97A0">
+            <br><br>
+            <h2>음식을 등록해주세요!!</h2>
+            <br>
+            <br>
+        {% endif %}
+        <hr style="border: solid 2px #8D95CB;">
+        <hr style="border: solid 2px  #B9E2D0">
+        <hr style="border: solid 2px  #DE97A0">
+    </body>
+</html>

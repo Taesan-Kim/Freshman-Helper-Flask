@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>새섬봇</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Grandiflora+One&family=Jua&family=Moirai+One&family=Nanum+Gothic&family=Orbit&family=Playfair+Display&family=Poltawski+Nowy:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        @keyframes back{
+            10%{background-color:#738aab;}
+            30%{background-color:#c3afb4;}
+            50%{background-color:#a3aec6;}
+            70%{background-color:#d4d6e3;}
+            90%{background-color:#36557d;}
+            100%{background-color:#738aab;}
+        }
+        @keyframes baby{
+            10%{background-color:#36557d;}
+            30%{background-color:#738aab;}
+            50%{background-color:#36557d;}
+            70%{background-color:#d4d6e3;}
+            90%{background-color:#a3aec6;}
+            100%{background-color:#36557d;}
+        }
+        body {
+            background-color: #738aab;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            animation-name: back;
+            animation-duration: 7s;
+            animation-iteration-count: infinite;
+            font-family: "Jua", sans-serif;
+        }
+        .circle {
+            background-color: #36557d;
+            border: none;
+            border-radius: 50%;
+            position: absolute;
+            animation-name: baby;
+            animation-duration: 7s;
+            animation-iteration-count: infinite;
+            z-index: 1;
+        }
+        .circle_main {
+            background-color: #36557d;
+            border: none;
+            border-radius: 50%;
+            z-index: 5;
+            margin-top: auto;
+            margin-bottom: auto;
+            margin-left: auto;
+            margin-right: auto;
+            width: 600px;
+            height: 600px
+        }
+        button{
+            position: fixed;
+            left: 1vw;
+            top:1vw;
+            font-family: "Jua", sans-serif;
+            font-size: 3vw;
+            background: none;
+            border: none;
+            transition: all 1s;
+            border-radius: 10%;
+        }
+        button:hover{
+            background-color: #d4d6e3;
+        }
+        h1{
+            font-family: 'Courier New', Courier, monospace;
+            z-index: 7;
+        }
+        div{
+            border: none;
+            border-radius: 50%;
+            z-index: 6;
+            margin-top: auto;
+            margin-bottom: auto;
+            margin-left: auto;
+            margin-right: auto;
+            width: auto;
+            height: auto;
+        }
+    </style>
+    <script>
+
+        var circleCount = 0;
+        var circleMax = 19;
+
+        function random_size(max){
+            const min = 1;
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function x_random_location(size){
+            const x_min_location = -size;
+            const x_max_location = 1300+size;
+            return Math.floor(Math.random() * (x_max_location - x_min_location + 1)) + x_min_location;
+        }
+        function y_random_location(size){
+            const y_min_location = -size;
+            const y_max_location = 500+size;
+            return Math.floor(Math.random() * (y_max_location - y_min_location + 1)) + y_min_location;
+        }
+        function createRandomCircle() {
+            if (circleCount < circleMax){
+                const size = random_size(300);
+                const left = x_random_location(size) + 'px';
+                const top = y_random_location(size) + 'px';
+
+                const circle = document.createElement('div');
+                circle.className = 'circle';
+                circle.style.width = size + 'px';
+                circle.style.height = size + 'px';
+                circle.style.left = left;
+                circle.style.top = top;
+
+                document.querySelector('body').appendChild(circle);
+                circleCount++;
+            }
+        }
+
+        function plusCircle(){
+            circleCount--;
+        }
+        
+        setInterval(function(){
+            createRandomCircle();
+        }, 1);
+        
+    </script>
+
+</head>
+<body>
+        <iframe name="main" class="circle_main">
+        </iframe>
+    <form action="/main02" target="main">
+        <button onclick="plusCircle()" style="z-index: 5;">새섬봇</button>
+    </form>
+    
+</body>
+</html>

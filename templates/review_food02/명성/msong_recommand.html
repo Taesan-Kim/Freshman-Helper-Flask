@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>한동의 먹거리</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body{
+                color:white;
+                margin-left: 30px;
+
+            }
+            input[type=text]:hover,textarea:hover{
+                color:black;
+            }
+            input[type=text],textarea{
+                color:black;
+                border: none;
+            }
+            button{
+                background-color:#ff8383;
+                border:none;
+                color:white;
+            }
+        </style>
+    </head>
+    <body style="background-color: #c79bda;">
+        <hr style="border: solid 2px #8D95CB;">
+        <hr style="border: solid 2px  #B9E2D0">
+        <hr style="border: solid 2px  #DE97A0">
+        <form action="/msong_recommand_photo" method="get">
+            1. 메뉴 이름:<br>
+            <input type="text" placeholder="메뉴 이름을 입력하세요." name="name" required><br><br>
+            2. 가격:<br>
+            <input type="text" placeholder="가격 입력하세요." name="cost" required><br><br>
+            3. 개인 평점:<br>
+            1<input type="radio" name="star" value=1>
+            <input type="radio" name="star" value=2>
+            <input type="radio" name="star" value=3>
+            <input type="radio" name="star" value=4>
+            <input type="radio" name="star" value=5>5<br><br>
+            4. 푸드포인트 사용:<br>
+            가능:<input type="radio" name="foodpoint" value="y">불가능:<input type="radio" name="foodpoint" value="n"><br><br>
+            5. 개인 리뷰작성:<br>
+            <textarea name="review" placeholder="맛, 가성비 등등" cols="45" rows="4" required></textarea><br>
+
+            <button>
+                이어서 입력하기
+            </button>
+        </form>
+        <hr style="border: solid 2px #8D95CB;">
+        <hr style="border: solid 2px  #B9E2D0">
+        <hr style="border: solid 2px  #DE97A0">
+    </body>
+</html>

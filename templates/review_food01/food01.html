@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>한동의 먹거리</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Grandiflora+One&family=Jua&family=Moirai+One&family=Nanum+Gothic&family=Orbit&family=Playfair+Display&family=Poltawski+Nowy:wght@700&display=swap" rel="stylesheet">
+    
+        <style>
+            body{
+                margin: 0;
+            }
+            div{
+                margin: 0;
+            }
+            .div1{
+                margin-left: auto;
+                margin-right: auto;
+                background-color: #FFDE59;
+                height: 100vh;
+                width: 70vw;
+                display: block;
+            }
+            .div2{
+                margin-left: 50px;
+                display: inline-block;
+               
+            }
+            h1{
+                text-align: center;
+            }
+            .link{
+                text-decoration: none;
+                font-family: "Jua";
+                color:black;
+                font-weight: bolder;
+                font-size: 2vw;
+            }
+            .link:hover{
+                color: black;
+                background-color: #ffba20;
+            }
+            .link:visited{
+                color:black;
+            }
+            ul{
+                font-size: 15px;
+                text-decoration: none;
+                list-style-type: circle;
+            }
+            li:hover{
+                background-color: #c79bda;
+            }
+            li:active{
+                background-color: #fecbcb;
+            }
+            li:visited{
+                background-color: #8977c7;
+            }
+            h2{
+                background-color: #ffba20;
+                text-align: center;
+            }
+            h2:hover{
+                background-color: #c79bda;
+            }
+            h2:active{
+                background-color: #fecbcb;
+            }
+            h2:visited{
+                background-color: #8977c7;
+            }
+            a{
+                text-decoration: none;
+                color: black;
+                font-family: "Jua";
+            }
+            button{
+            position: fixed;
+            left: 1vw;
+            top:1vw;
+            font-family: "Jua", sans-serif;
+            font-size: 3vw;
+            background: none;
+            border: none;
+            transition: all 1s;
+            border-radius: 10%;
+        }
+        button:hover{
+            background-color: #ffba20;
+        }
+        h1{
+            font-family: "Jua";
+            font-size: 3vw;
+        }
+        h2{
+            font-family: "Jua";
+            font-size: 2vw;
+        }
+        .zz{
+            font-size: 1.5vw;
+        }
+        iframe{
+            overflow-y: scroll;
+            overflow-x: hidden;
+        }
+
+        </style>
+    </head>
+    <body style="background-image: url({{ url_for('static', filename='background-image.jpg') }}); background-size: cover; background-repeat:no-repeat;">
+        <div class="div1">
+            <h1>한동대학교 먹거리 정보게시판</h1>
+            <div>
+                <a style="margin-left: 20px;" class="link" href="https://hisnet.handong.edu/" target="_blank">오늘의 식단 확인하러 가기</a>
+            </div>
+            <div class="div2">
+                
+                <h2>리뷰보기</h2>
+                <ul>
+                    <li><a class="zz" href="/yes_look_recommand01" target="iframe01">예소드</a></li>
+                    <li><a class="zz" href="/drop_look_recommand01" target="iframe01">드랍탑</a></li>
+                    <li><a class="zz" href="/hak_look_recommand01" target="iframe01">학관</a></li>
+                    <li><a class="zz" href="/rog_look_recommand01" target="iframe01">라운지</a></li>
+                    <li><a class="zz" href="/moms_look_recommand01" target="iframe01">맘스키친</a></li>
+                    <li><a class="zz" href="/msong_look_recommand01" target="iframe01">명성</a></li>
+                </ul>
+                <h2><a href="/food_recommand02" target="iframe01">리뷰 작성하기</a></h2><br><br>
+                
+                <h2><a href="/food_recommand01" target="iframe01">한동대 근처 맛집 추천하기</a></h2>
+                
+                <h2><a href="/look_recommand01" target="iframe01">한동대 근처 맛집 추천보기</a></h2>
+            </div>
+            <div class="div2">
+             <iframe name="iframe01"  width="600px" height="500px" src="https://www.youtube.com/embed/dZriDf1vXhc?si=qmj01cqxFoPECQWm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+            </div>
+            <br><br><br><br>
+        </div>
+        <form target="_self">
+            <button onclick="window.close()" style="z-index: 5;">종료</button>
+        </form>
+    </body>
+</html>

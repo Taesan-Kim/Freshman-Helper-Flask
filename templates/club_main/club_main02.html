@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>너의 동아리는</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Grandiflora+One&family=Jua&family=Moirai+One&family=Nanum+Gothic&family=Orbit&family=Playfair+Display&family=Poltawski+Nowy:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .span1 {
+            color: #473D60;
+            text-decoration: none;
+            font-size: 2vw;
+        }
+        .span1:hover{
+            text-shadow: 3px 3px 4px #6B5E8F;
+        }
+        .span2{
+            color: #6B5E8F;
+            text-decoration: none;
+            font-size: 2vw;
+        }
+        .span2:hover{
+            text-shadow: 3px 3px 4px #9E8DCB;
+        }
+        .span3{
+            color:#9E8DCB;
+            text-decoration: none;
+            font-size: 2vw;
+        }
+        .span3:hover{
+            text-shadow: 3px 3px 4px #B8A5C5;
+        }
+        .span4{
+            color: #B8A5C5;
+            text-decoration: none;
+            font-size: 2vw;
+        }
+        .span4:hover{
+            text-shadow: 3px 3px 4px #473D60;
+        }
+        a{
+            text-decoration: none;
+            text-align: center;
+            font-family:'Bagel Fat One', sans-serif;
+        }
+        .header-text {
+            display: flex;
+            height:3vw;
+           
+        }
+        .margin{
+            margin-left: 43vw;
+            margin-top: 20vw;
+        }
+        h2{
+            font-family: 'Bagel Fat One';
+            font-weight: 100;
+        }
+        button{
+            position: fixed;
+            left: 1vw;
+            top:1vw;
+            font-family: "Jua", sans-serif;
+            font-size: 3vw;
+            background: none;
+            border: none;
+            transition: all 1s;
+            border-radius: 10%;
+        }
+        button:hover{
+            background-color: #d4d6e3;
+        }
+    </style>
+<body style="background-image: url({{ url_for('static', filename='club_main02_background.png') }}); background-size: cover; background-repeat:no-repeat">
+    <div class="margin">
+        <a class="a">
+            <a href="/club01" target="_self">
+                <div class="header-text">
+                    <h2 class="span1">HGU 동아리앱</h2>
+                </div>
+            </a>
+            <a href="/club_find" target="_self">
+                <div class="header-text">
+                    <h2 class="span2">너의 동아리는?</h2>
+                </div>
+            </a>
+            <a href="/club_recommand">
+                <div class="header-text">
+                    <h2 class="span3">동아리 리뷰하기</h2>
+                </div>
+            </a>
+            <a href="/club_look_recommand01">
+                <div class="header-text">
+                    <h2 class="span4">동아리 리뷰보기</h2>
+                </div>
+            </a>
+        </a>
+    </div>
+    <form target="_self">
+        <button onclick="window.close()" style="z-index: 5;">종료</button>
+    </form>
+
+
+</body>
+</head>
+
+</html>

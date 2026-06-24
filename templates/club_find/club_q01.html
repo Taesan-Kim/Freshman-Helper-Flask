@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>너의 동아리는</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Grandiflora+One&family=Jua&family=Moirai+One&family=Nanum+Gothic&family=Orbit&family=Playfair+Display&family=Poltawski+Nowy:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        @keyframes back{
+            10%{background-color:#738aab;}
+            30%{background-color:#c3afb4;}
+            50%{background-color:#a3aec6;}
+            70%{background-color:#d4d6e3;}
+            90%{background-color:#36557d;}
+            100%{background-color:#738aab;}
+        }
+        @keyframes baby{
+            10%{background-color:#36557d;}
+            30%{background-color:#738aab;}
+            50%{background-color:#36557d;}
+            70%{background-color:#d4d6e3;}
+            90%{background-color:#a3aec6;}
+            100%{background-color:#36557d;}
+        }
+        body {
+            background-color: #738aab;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: scroll;
+            animation-name: back;
+            animation-duration: 7s;
+            animation-iteration-count: infinite;
+            font-family: "Jua", sans-serif;
+        }
+        .circle {
+            background-color: #36557d;
+            border: none;
+            border-radius: 50%;
+            position: absolute;
+            animation-name: baby;
+            animation-duration: 7s;
+            animation-iteration-count: infinite;
+            z-index: 1;
+        }
+        .circle_main {
+            background-color:#36557d ;
+            border: none;
+            z-index: 5;
+            margin-top: auto;
+            margin-bottom: auto;
+            margin-left: auto;
+            margin-right: auto;
+            width: 60vw;
+            height: 100vw;
+        }
+        form{
+            text-decoration: none;
+            text-align: center;
+            font-size: 1vw;
+            color: #d4d6e3;
+
+        }
+        .iframe{
+            width:30vw;
+            height:20vw;
+            margin-left: 5vw;
+            border: none;
+        }
+        .sasum{
+            position: fixed;
+            left: 1vw;
+            top:1vw;
+            font-family: "Jua", sans-serif;
+            font-size: 3vw;
+            background: none;
+            border: none;
+            transition: all 1s;
+            border-radius: 10%;
+        }
+        .sasum:hover{
+            background-color: #d4d6e3;
+        }
+        .submit{
+            
+            font-family: "Jua", sans-serif;
+            
+            background: none;
+            border: none;
+            transition: all 1s;
+            border-radius: 10%;
+            background-color: #36557d;
+        }
+        .submit:hover{
+            background-color: #d4d6e3;
+        }
+       
+        
+    </style>
+    <script>
+
+        var circleCount = 0;
+        var circleMax = 77;
+
+        function random_size(max){
+            const min = 1;
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function x_random_location(size){
+            const x_min_location = -size;
+            const x_max_location = 1300+size;
+            return Math.floor(Math.random() * (x_max_location - x_min_location + 1)) + x_min_location;
+        }
+        function y_random_location(size){
+            const y_min_location = -size;
+            const y_max_location = 1300;
+            return Math.floor(Math.random() * (y_max_location - y_min_location + 1)) + y_min_location;
+        }
+        function createRandomCircle() {
+            if (circleCount < circleMax){
+                const size = random_size(300);
+                const left = x_random_location(size) + 'px';
+                const top = y_random_location(size) + 'px';
+
+                const circle = document.createElement('div');
+                circle.className = 'circle';
+                circle.style.width = size + 'px';
+                circle.style.height = size + 'px';
+                circle.style.left = left;
+                circle.style.top = top;
+
+                document.querySelector('body').appendChild(circle);
+                circleCount++;
+            }
+        }
+
+        function plusCircle(){
+            circleCount--;
+        }
+        
+        setInterval(function(){
+            createRandomCircle();
+        }, 0.00001);
+        
+    </script>
+
+</head>
+<body>
+        <div class="circle_main">
+            <form action="/club_result" target="_self">
+                <h1>몸을 직접 움직이는 활동을 좋아하시나요?</h1>
+                <input type="radio" name="A1" value="1" required>Strong_No
+                <input type="radio" name="A1" value="2" >No
+                <input type="radio" name="A1" value="3" >Soso
+                <input type="radio" name="A1" value="4" >Yes
+                <input type="radio" name="A1" value="5" >Strong_Yes<br>
+                <h1>친구들과 함께 노는것이 조용히 여유를 즐기는 것보다 좋으신가요?</h1>
+                <input type="radio" name="A2" value="1" required>Strong_No
+                <input type="radio" name="A2" value="2" >No
+                <input type="radio" name="A2" value="3" >Soso
+                <input type="radio" name="A2" value="4" >Yes
+                <input type="radio" name="A2" value="5" >Strong_Yes<br>
+                <h1>나의 에너지를 발산해야 하지 않으면 몸이 근질근질 하나요?</h1>
+                <input type="radio" name="A3" value="1" required>Strong_No
+                <input type="radio" name="A3" value="2" >No
+                <input type="radio" name="A3" value="3" >Soso
+                <input type="radio" name="A3" value="4" >Yes
+                <input type="radio" name="A3" value="5" >Strong_Yes<br>
+                <h1>한동에서의 지친하루 끝 기숙사로 돌아가다 아는사람을 보면 아는척을 하나요?</h1>
+                <input type="radio" name="G1" value="1" required>Strong_No
+                <input type="radio" name="G1" value="2" >No
+                <input type="radio" name="G1" value="3" >Soso
+                <input type="radio" name="G1" value="4" >Yes
+                <input type="radio" name="G1" value="5" >Strong_Yes<br>
+                <h1>다음의 문장에 동의하시나요? "나는 한동의 많은 팀플이 두렵지 않다."</h1>
+                <input type="radio" name="G2" value="1" required>Strong_No
+                <input type="radio" name="G2" value="2" >No
+                <input type="radio" name="G2" value="3" >Soso
+                <input type="radio" name="G2" value="4" >Yes
+                <input type="radio" name="G2" value="5" >Strong_Yes<br>
+                <h1>사람들과 함께하며 에너지를 충전하시나요?</h1>
+                <input type="radio" name="G3" value="1" required>Strong_No
+                <input type="radio" name="G3" value="2" >No
+                <input type="radio" name="G3" value="3" >Soso
+                <input type="radio" name="G3" value="4" >Yes
+                <input type="radio" name="G3" value="5" >Strong_Yes<br>
+                <h1>과제를 하는 도중 동새의 갑작스러운 한한 요청... 한한을 하러 가시겠습니까?</h1>
+                <input type="radio" name="F1" value="1" required>Strong_No
+                <input type="radio" name="F1" value="2" >No
+                <input type="radio" name="F1" value="3" >Soso
+                <input type="radio" name="F1" value="4" >Yes
+                <input type="radio" name="F1" value="5" >Strong_Yes<br>
+                <h1>한동의 바쁜 스케줄속 계획을 잘 짜지 못해 어려움을 겪었던 적이 있나요?</h1>
+                <input type="radio" name="F2" value="1" required>Strong_No
+                <input type="radio" name="F2" value="2" >No
+                <input type="radio" name="F2" value="3" >Soso
+                <input type="radio" name="F2" value="4" >Yes
+                <input type="radio" name="F2" value="5" >Strong_Yes<br>
+                <h1>동아리에서 갑작스러운 추가적인 모임이 생겨도 상관없나요?</h1>
+                <input type="radio" name="F3" value="1" required>Strong_No
+                <input type="radio" name="F3" value="2" >No
+                <input type="radio" name="F3" value="3" >Soso
+                <input type="radio" name="F3" value="4" >Yes
+                <input type="radio" name="F3" value="5" >Strong_Yes<br>
+                <h1>토요일 아침 당신은 잠을 포기하고 봉사를 할 마음이 있으십니까?</h1>
+                <input type="radio" name="Y1" value="1" required>Strong_No
+                <input type="radio" name="Y1" value="2" >No
+                <input type="radio" name="Y1" value="3" >Soso
+                <input type="radio" name="Y1" value="4" >Yes
+                <input type="radio" name="Y1" value="5" >Strong_Yes<br>
+                <h1>후배가 당신이 알고있는 개념을 이해못해 못해 도움을 요청했습니다. <br>나의 과제도 있지만 조금이라도 후배를 도와 주시겠습니까?</h1>
+                <input type="radio" name="Y2" value="1" required>Strong_No
+                <input type="radio" name="Y2" value="2" >No
+                <input type="radio" name="Y2" value="3" >Soso
+                <input type="radio" name="Y2" value="4" >Yes
+                <input type="radio" name="Y2" value="5" >Strong_Yes<br>
+                <h1>사회 문제를 해결하는 데 관심이 있으신가요?</h1>
+                <input type="radio" name="Y3" value="1" required>Strong_No
+                <input type="radio" name="Y3" value="2" >No
+                <input type="radio" name="Y3" value="3" >Soso
+                <input type="radio" name="Y3" value="4" >Yes
+                <input type="radio" name="Y3" value="5" >Strong_Yes<br><br><br>
+                <button class="submit"style="width:auto; height:auto; border: none;font-size: 3vw; font-family: Jua; border-radius:1vw;">완료</button>
+            </form>
+        </div>
+        <form action="/club_main02" target="_self">
+            <button class="sasum"style="z-index: 5;">너의 동아리는</button>
+        </form>
+    
+    
+</body>
+</html>
